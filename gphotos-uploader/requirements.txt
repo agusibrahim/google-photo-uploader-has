@@ -1,7 +1,7 @@
 bbpb==1.4.2
 certifi==2025.4.26
 charset-normalizer==3.4.2
-gpmc @ https://github.com/xob0t/google_photos_mobile_client/archive/refs/heads/main.zip#sha256=34c6ae6f0544df5d70fb0c72d6a137545d6e183d422e6c3ed06379ef4754e6ca
+gpmc @ https://github.com/xob0t/google_photos_mobile_client/archive/refs/heads/main.zip#sha256=9b11aafbcfe76d649e80fb832bbfb067ce4c08ac20f2d0488ae6c9450c11f515
 idna==3.10
 markdown-it-py==3.0.0
 mdurl==0.1.2
