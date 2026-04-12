@@ -1,0 +1,6 @@
+#!/usr/bin/with-contenv bashio
+# ==============================================================================
+# Finish Google Photos Uploader service
+# ==============================================================================
+
+bashio::log.info "Shutting down Google Photos Uploader..."
