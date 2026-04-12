@@ -1,6 +1,6 @@
 # Google Photos Uploader - Home Assistant App
 name: Google Photos Uploader
-version: "1.0.0"
+version: "1.0.1"
 slug: gphotos-uploader
 description: Monitor a folder and automatically upload photos to Google Photos in original quality without consuming storage space.
 url: "https://github.com/agusibrahim/google-photo-uploader-has"
