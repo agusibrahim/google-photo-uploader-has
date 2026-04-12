@@ -15,7 +15,7 @@ All notable changes to this project will be documented in this file.
 ### Features
 - Unlimited original quality uploads
 - Real-time file monitoring using inotify
-- Multi-architecture support (aarch64, amd64, armv7)
+- Multi-architecture support (aarch64, amd64)
 - Comprehensive error handling and retry logic
 - Detailed logging for troubleshooting
 
