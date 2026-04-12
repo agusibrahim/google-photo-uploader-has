@@ -39,7 +39,7 @@ Automatically upload photos from Home Assistant to Google Photos in **original q
 1. Push this repository to GitHub
 2. Go to **Settings → Apps → App Store**
 3. Click **⋮** → **Add custom repository**
-4. Enter: `https://github.com/yourusername/gphotos-uploader`
+4. Enter: `https://github.com/agusibrahim/google-photo-uploader-has`
 5. Install the app from the store
 
 ## Configuration

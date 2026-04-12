@@ -28,5 +28,5 @@ RUN chmod +x /etc/services.d/gphotos/run && \
 LABEL \
     org.opencontainers.image.title="Home Assistant App: Google Photos Uploader" \
     org.opencontainers.image.description="Monitor a folder and automatically upload photos to Google Photos in original quality." \
-    org.opencontainers.image.source="https://github.com/yourusername/gphotos-uploader" \
+    org.opencontainers.image.source="https://github.com/agusibrahim/google-photo-uploader-has" \
     org.opencontainers.image.licenses="MIT"

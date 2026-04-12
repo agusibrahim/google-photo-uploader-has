@@ -3,7 +3,7 @@ name: Google Photos Uploader
 version: "1.0.0"
 slug: gphotos-uploader
 description: Monitor a folder and automatically upload photos to Google Photos in original quality without consuming storage space.
-url: "https://github.com/yourusername/gphotos-uploader"
+url: "https://github.com/agusibrahim/google-photo-uploader-has"
 arch:
   - aarch64
   - amd64
@@ -33,4 +33,4 @@ schema:
   file_extensions:
     - str
   scan_interval: int
-image: "ghcr.io/yourusername/gphotos-uploader"
+image: "ghcr.io/agusibrahim/google-photo-uploader-has"
