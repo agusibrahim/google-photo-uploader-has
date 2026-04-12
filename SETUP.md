@@ -56,7 +56,10 @@ Buka repository di GitHub: **Settings → General**
 2. **Actions → General → Workflow permissions**
    - Pilih: **Read and write permissions**
    - ✅ Allow GitHub Actions to create and approve pull requests
+   - ✅ Allow GitHub Actions to run approved pull requests
    - Click **Save**
+
+3. **Important:** Pastikan repository name sudah benar: `google-photo-uploader-has` (bukan folder name)
 
 ### Langkah 3: Enable Container Registry
 
@@ -72,10 +75,15 @@ Build otomatis jalan saat push ke `main`. Atau trigger manual:
 
 1. Buka repository di GitHub
 2. Klik **Actions** tab
-3. Pilih workflow "Build Home Assistant App"
+3. Pilih workflow "Builder"
 4. Klik **Run workflow → Run workflow**
 
 Tunggu build selesai (5-15 menit).
+
+**Workflow yang tersedia:**
+- **Builder** - Build dan publish Docker image (otomatis saat push ke main)
+- **Lint** - Validasi config dan struktur app
+- **Build app** - Reusable workflow untuk builder
 
 ---
 
