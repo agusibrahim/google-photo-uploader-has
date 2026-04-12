@@ -1,0 +1,42 @@
+{
+  "configuration": {
+    "title": "Google Photos Uploader Configuration",
+    "fields": [
+      {
+        "field": "auth_data",
+        "label": "Auth Data",
+        "description": "Your Google Photos authentication token. Get this from ReVanced or HTTP Toolkit.",
+        "required": true,
+        "type": "text"
+      },
+      {
+        "field": "watched_folder",
+        "label": "Watched Folder",
+        "description": "Folder to monitor for new photos (e.g., /media, /share)",
+        "default": "/media",
+        "type": "text"
+      },
+      {
+        "field": "delete_after_upload",
+        "label": "Delete After Upload",
+        "description": "Delete files after successful upload to Google Photos",
+        "default": true,
+        "type": "boolean"
+      },
+      {
+        "field": "file_extensions",
+        "label": "File Extensions",
+        "description": "File extensions to monitor for upload",
+        "default": [".jpg", ".jpeg", ".png", ".heic", ".mp4", ".mov", ".webp"],
+        "type": "list"
+      },
+      {
+        "field": "scan_interval",
+        "label": "Scan Interval",
+        "description": "Check interval in seconds",
+        "default": 10,
+        "type": "integer"
+      }
+    ]
+  }
+}

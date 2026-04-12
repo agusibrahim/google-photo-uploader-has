@@ -1,0 +1,45 @@
+#!/usr/bin/with-contenv bashio
+# ==============================================================================
+# Start Google Photos Uploader service
+# ==============================================================================
+
+# Declare variables
+declare auth_data
+declare watched_folder
+declare delete_after_upload
+declare file_extensions
+declare scan_interval
+
+# Get options from user config
+auth_data=$(bashio::config 'auth_data')
+watched_folder=$(bashio::config 'watched_folder')
+delete_after_upload=$(bashio::config 'delete_after_upload')
+file_extensions=$(bashio::config 'file_extensions')
+scan_interval=$(bashio::config 'scan_interval')
+
+# Validate required options
+if [[ -z "$auth_data" ]]; then
+    bashio::log.error "AUTH_DATA is required! Please set it in the app configuration."
+    bashio::log.error "To get your AUTH_DATA, follow the instructions in the documentation."
+    sleep 30
+    exit 1
+fi
+
+# Export as environment variables
+export AUTH_DATA="${auth_data}"
+export WATCHED_FOLDER="${watched_folder}"
+export DELETE_AFTER_UPLOAD="${delete_after_upload}"
+export FILE_EXTENSIONS="${file_extensions}"
+export SCAN_INTERVAL="${scan_interval}"
+export PYTHONUNBUFFERED=1
+
+bashio::log.info "Starting Google Photos Uploader..."
+bashio::log.info "Watched folder: ${watched_folder}"
+bashio::log.info "Delete after upload: ${delete_after_upload}"
+bashio::log.info "Scan interval: ${scan_interval} seconds"
+
+# Create watched folder if it doesn't exist
+mkdir -p "${watched_folder}"
+
+# Run the Python script
+exec python3 /usr/bin/gphotos_uploader.py
