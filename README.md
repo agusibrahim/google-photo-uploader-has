@@ -1,4 +1,4 @@
-# Google Photos Uploader - Home Assistant App
+# Google Photos Uploader - Home Assistant App 
 
 Automatically upload photos from Home Assistant to Google Photos in **original quality** without consuming storage space.
 
