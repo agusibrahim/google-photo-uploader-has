@@ -32,6 +32,43 @@ except Exception as e:
     print("Please check your AUTH_DATA configuration.")
     sys.exit(1)
 
+# ============ DEBUG INFO ============
+print("\n" + "=" * 60)
+print("DEBUG - Filesystem Information")
+print("=" * 60)
+
+# Show what's in /media, /share, /config
+for debug_path in ["/media", "/share", "/config"]:
+    if os.path.exists(debug_path):
+        print(f"\n[{debug_path}] EXISTS - Listing contents:")
+        try:
+            items = os.listdir(debug_path)
+            for item in items[:10]:  # Show first 10 items
+                full_path = os.path.join(debug_path, item)
+                if os.path.isdir(full_path):
+                    print(f"  📁 {item}/")
+                else:
+                    print(f"  📄 {item}")
+            if len(items) > 10:
+                print(f"  ... and {len(items) - 10} more items")
+        except Exception as e:
+            print(f"  ERROR: {e}")
+    else:
+        print(f"\n[{debug_path}] DOES NOT EXIST")
+
+# Show watched folder details
+print(f"\n[WATCHED FOLDER] {WATCHED_FOLDER}")
+if os.path.exists(WATCHED_FOLDER):
+    print(f"  ✅ Exists")
+    print(f"  Absolute path: {os.path.abspath(WATCHED_FOLDER)}")
+    print(f"  Permissions: {oct(os.stat(WATCHED_FOLDER).st_mode)[-3:]}")
+else:
+    print(f"  ❌ Does NOT exist - creating it...")
+    os.makedirs(WATCHED_FOLDER, exist_ok=True)
+
+print("=" * 60 + "\n")
+# ============ END DEBUG INFO ============
+
 class PhotoHandler(FileSystemEventHandler):
     """Handler for file system events"""
 
@@ -129,19 +166,32 @@ class PhotoHandler(FileSystemEventHandler):
 def scan_existing_files():
     """Scan for existing files in the watched folder on startup"""
     print("[SCAN] Checking for existing files in watched folder...")
-    found = 0
+    print(f"[SCAN] Watching: {WATCHED_FOLDER}")
+    print(f"[SCAN] Looking for extensions: {FILE_EXTENSIONS}")
+
+    all_files = 0
+    matching_files = 0
+
+    print("\n[SCAN] All files in watched folder:")
     for root, dirs, files in os.walk(WATCHED_FOLDER):
         for file in files:
+            all_files += 1
             file_path = os.path.join(root, file)
             file_ext = os.path.splitext(file)[1].lower()
-            if file_ext in FILE_EXTENSIONS:
-                print(f"[EXISTING] Found existing file: {file_path}")
-                found += 1
 
-    if found > 0:
-        print(f"[SCAN] Found {found} existing files. They will be uploaded as they are modified or new files are added.")
+            if file_ext in FILE_EXTENSIONS:
+                print(f"  ✅ {file_path} (MATCH - will be monitored)")
+                matching_files += 1
+            else:
+                print(f"  ⏭️  {file_path} (skipped - extension: {file_ext})")
+
+    print(f"\n[SCAN] Total files found: {all_files}")
+    print(f"[SCAN] Matching files: {matching_files}")
+
+    if matching_files > 0:
+        print(f"[SCAN] These {matching_files} files will be uploaded when modified.")
     else:
-        print("[SCAN] No existing files found.")
+        print("[SCAN] No matching files found. Waiting for new files...")
 
 if __name__ == "__main__":
     print("=" * 60)
