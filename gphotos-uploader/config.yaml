@@ -32,4 +32,4 @@ schema:
   file_extensions:
     - str
   scan_interval: int
-image: "ghcr.io/agusibrahim/google-photo-uploader-has"
+# image: "ghcr.io/agusibrahim/google-photo-uploader-has"
